@@ -1,0 +1,37 @@
+const crypto = require("crypto");
+const nodemailer = require("nodemailer");
+const config = require("../config/env");
+const { codeEmail } = require("./emailTemplates");
+
+const mailer = nodemailer.createTransport({
+  service: "gmail",
+  auth: { user: config.email.emailUser, pass: config.email.emailPass },
+});
+
+const CODE_TTL_MS = 10 * 60 * 1000;
+
+const hashCode = (code) =>
+  crypto.createHash("sha256").update(String(code)).digest("hex");
+
+const generateCode = (digits = 6) =>
+  crypto.randomInt(10 ** (digits - 1), 10 ** digits).toString();
+
+//saves a fresh hashed code on the user and emails the plain code
+const sendVerificationCode = async (user) => {
+  const code = generateCode(6);
+
+  user.verifyToken = hashCode(code);
+  user.verifyExpires = new Date(Date.now() + CODE_TTL_MS);
+  user.attempts = 0;
+  await user.save();
+
+  await mailer.sendMail({
+    from: `"SwiftSales (No Reply)" <${config.email.emailUser}>`,
+    to: user.email,
+    subject: `Your activation code ${code}`,
+    text: `Your activation code is ${code}. It expires in 10 minutes`,
+    html: codeEmail(code, 10),
+  });
+};
+
+module.exports = { hashCode, sendVerificationCode, CODE_TTL_MS };

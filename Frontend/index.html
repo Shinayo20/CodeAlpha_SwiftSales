@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f5947" />
+    <meta
+      name="description"
+      content="Explore the SwiftSales catalogue, discover useful finds and manage your shopping with ease."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' http://localhost:3500 http://127.0.0.1:3500; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <title>Shop | SwiftSales</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2" />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <div class="announcement">
+      Thoughtful finds. Straightforward shopping.
+      <strong>Welcome to SwiftSales.</strong>
+    </div>
+    <header id="header" class="header">
+      <a class="brand-lockup" href="index.html" aria-label="SwiftSales home"
+        ><img src="images/logo.svg" alt="" width="38" height="38" /><span
+          >SwiftSales</span
+        ></a
+      >
+      <button
+        id="menu-toggle"
+        class="hamburger"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        <span class="hamburger-line" aria-hidden="true"></span
+        ><span class="hamburger-line" aria-hidden="true"></span
+        ><span class="hamburger-line" aria-hidden="true"></span>
+      </button>
+      <nav id="nav" class="nav" aria-label="Main navigation">
+        <a href="index.html">Shop</a>
+        <a href="index.html#shop">Browse products</a>
+        <a href="login.html" data-guest hidden>Log in</a>
+        <a href="cart.html" data-customer hidden
+          >Cart <span id="cartCount" class="badge">0</span></a
+        >
+        <a href="orders.html" data-customer hidden>My orders</a>
+        <a href="account.html" data-user hidden>Account</a>
+        <a href="admin.html" data-admin hidden>Store admin</a>
+        <a href="#" id="logout" data-user hidden>Log out</a>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A better way to shop</p>
+          <h1 id="hero-title">Good finds.<br />Made simple.</h1>
+          <p>
+            Take your time, explore the collection and find the things that fit
+            your everyday life. A clear catalogue, a straightforward checkout
+            and your orders in one place.
+          </p>
+          <div class="hero-actions">
+            <a href="#shop" class="btn btn-lime"
+              >Explore the shop <span aria-hidden="true">↗</span></a
+            >
+            <a href="register.html" class="btn btn-ghost" data-guest hidden
+              >Create an account</a
+            >
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-art">
+            <span class="hero-art-mark">✳</span
+            ><span class="hero-note">Find your next favourite</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Shopping features">
+        <div class="trust-item">
+          <span class="trust-icon">⌕</span>
+          <div>
+            <strong>Easy discovery</strong
+            ><span>Search and filter the catalogue</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">▣</span>
+          <div>
+            <strong>Clear product details</strong
+            ><span>Review options before you buy</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">↗</span>
+          <div>
+            <strong>Online payment</strong
+            ><span>Checkout powered by Paystack</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">◎</span>
+          <div>
+            <strong>Order history</strong
+            ><span>Keep track of your purchases</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="categoriesBox" class="category-panel" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Find your corner</p>
+            <h2>Shop by category</h2>
+            <p class="muted">Choose a category to narrow the collection.</p>
+          </div>
+        </div>
+        <div id="chips" class="chips"></div>
+      </section>
+
+      <section id="shop">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The collection</p>
+            <h2>Explore the products</h2>
+            <p class="muted">
+              Browse the latest additions and find the right fit for you.
+            </p>
+          </div>
+          <span class="muted" id="resultCount" aria-live="polite"></span>
+        </div>
+        <form id="filters" class="filters" role="search">
+          <input
+            name="search"
+            type="search"
+            placeholder="Search by product name..."
+            aria-label="Search products"
+          />
+          <select name="category" aria-label="Filter by category">
+            <option value="">All categories</option>
+          </select>
+          <input
+            name="minPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Min price (₦)"
+            aria-label="Minimum price in naira"
+          />
+          <input
+            name="maxPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Max price (₦)"
+            aria-label="Maximum price in naira"
+          />
+          <select name="sort" aria-label="Sort products">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+            <option value="name_asc">Name: A–Z</option>
+            <option value="name_desc">Name: Z–A</option>
+          </select>
+          <button class="btn" type="submit">Apply filters</button>
+        </form>
+        <div id="products" class="grid" aria-live="polite">
+          <div class="empty-state"><p>Loading the collection…</p></div>
+        </div>
+        <div id="pager" class="pager"></div>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">A little more about us</p>
+          <h2>Shopping should feel straightforward.</h2>
+          <p class="muted">
+            Everything you need to move from browsing to checkout without the
+            clutter.
+          </p>
+        </div>
+      </section>
+      <section class="perks" aria-label="The SwiftSales experience">
+        <article class="perk">
+          <span class="perk-icon">⌕</span>
+          <h3>Browse your way</h3>
+          <p>
+            Use search, categories and price filters to focus on the products
+            that matter to you.
+          </p>
+        </article>
+        <article class="perk">
+          <span class="perk-icon">▤</span>
+          <h3>Know what you're choosing</h3>
+          <p>
+            Open a product to review its description, price and current
+            availability before adding it to your cart.
+          </p>
+        </article>
+        <article class="perk">
+          <span class="perk-icon">▣</span>
+          <h3>Checkout in one place</h3>
+          <p>
+            Review your cart, provide delivery details and continue to payment
+            through the checkout flow.
+          </p>
+        </article>
+        <article class="perk">
+          <span class="perk-icon">◷</span>
+          <h3>Come back to your orders</h3>
+          <p>
+            Sign in whenever you need to review your order history or check an
+            order's latest status.
+          </p>
+        </article>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>From discovery to delivery details</h2>
+        </div>
+      </section>
+      <section class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Find what you need</h3>
+          <p>
+            Explore the catalogue or use the filters to get to the right
+            category, name or price range.
+          </p>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Build your cart</h3>
+          <p>
+            Check product information, choose your quantity and review the items
+            in your cart.
+          </p>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Place your order</h3>
+          <p>
+            Enter your delivery details, review the order summary and continue
+            to the secure payment step.
+          </p>
+        </article>
+      </section>
+
+      <section class="story-panel spaced-top">
+        <div class="story-mark" aria-hidden="true">✳</div>
+        <div>
+          <p class="eyebrow">The SwiftSales approach</p>
+          <h2>Less noise. A clearer way to shop.</h2>
+          <p>
+            We want the useful parts of online shopping to stay front and
+            centre: products that are easy to find, information that is easy to
+            read, and an order journey that makes sense. Browse at your own pace
+            and let the details guide your choice.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer-big">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-lockup" href="index.html"
+            ><img src="images/logo.svg" alt="" width="38" height="38" /><span
+              >SwiftSales</span
+            ></a
+          >
+          <p>
+            A simpler way to find what you need. Explore the catalogue, compare
+            your options and manage your order in one place.
+          </p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="index.html#shop">Shop all products</a
+          ><a href="index.html#categoriesBox">Browse categories</a
+          ><a href="cart.html" data-customer hidden>Your cart</a>
+        </div>
+        <div>
+          <h3>Your account</h3>
+          <a href="login.html" data-guest hidden>Log in</a
+          ><a href="register.html" data-guest hidden>Create an account</a
+          ><a href="orders.html" data-customer hidden>Order history</a
+          ><a href="account.html" data-user hidden>Account settings</a>
+        </div>
+        <div>
+          <h3>Need assistance?</h3>
+          <p>
+            For questions about a product or an order, get in touch with our
+            team.
+          </p>
+          <a href="mailto:swifttsales20@gmail.com">swifttsales20@gmail.com</a>
+          <p>Lagos, Nigeria</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> SwiftSales. All rights reserved.</span
+        ><span>Browse with confidence. Shop at your pace.</span>
+      </div>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/pages/home.js"></script>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f5947" />
+    <meta
+      name="description"
+      content="Explore the SwiftSales catalogue, discover useful finds and manage your shopping with ease."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' http://localhost:3500 http://127.0.0.1:3500; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <title>Your cart | SwiftSales</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2" />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <div class="announcement">
+      Thoughtful finds. Straightforward shopping.
+      <strong>Welcome to SwiftSales.</strong>
+    </div>
+    <header id="header" class="header">
+      <a class="brand-lockup" href="index.html" aria-label="SwiftSales home"
+        ><img src="images/logo.svg" alt="" width="38" height="38" /><span
+          >SwiftSales</span
+        ></a
+      >
+      <button
+        id="menu-toggle"
+        class="hamburger"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        <span class="hamburger-line" aria-hidden="true"></span
+        ><span class="hamburger-line" aria-hidden="true"></span
+        ><span class="hamburger-line" aria-hidden="true"></span>
+      </button>
+      <nav id="nav" class="nav" aria-label="Main navigation">
+        <a href="index.html">Shop</a>
+        <a href="index.html#shop">Browse products</a>
+        <a href="login.html" data-guest hidden>Log in</a>
+        <a href="cart.html" data-customer hidden
+          >Cart <span id="cartCount" class="badge">0</span></a
+        >
+        <a href="orders.html" data-customer hidden>My orders</a>
+        <a href="account.html" data-user hidden>Account</a>
+        <a href="admin.html" data-admin hidden>Store admin</a>
+        <a href="#" id="logout" data-user hidden>Log out</a>
+      </nav>
+    </header>
+    <main class="container">
+      <div class="page-intro">
+        <p class="eyebrow">Your selection</p>
+        <h1>Your shopping cart</h1>
+        <p>
+          Review quantities and availability before you continue to checkout.
+        </p>
+      </div>
+      <div id="cart" class="stack">
+        <div class="empty-state"><p>Loading your cart…</p></div>
+      </div>
+    </main>
+    <footer class="footer-big">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-lockup" href="index.html"
+            ><img src="images/logo.svg" alt="" width="38" height="38" /><span
+              >SwiftSales</span
+            ></a
+          >
+          <p>
+            A simpler way to find what you need. Explore the catalogue, compare
+            your options and manage your order in one place.
+          </p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="index.html#shop">Shop all products</a
+          ><a href="index.html#categoriesBox">Browse categories</a
+          ><a href="cart.html" data-customer hidden>Your cart</a>
+        </div>
+        <div>
+          <h3>Your account</h3>
+          <a href="login.html" data-guest hidden>Log in</a
+          ><a href="register.html" data-guest hidden>Create an account</a
+          ><a href="orders.html" data-customer hidden>Order history</a
+          ><a href="account.html" data-user hidden>Account settings</a>
+        </div>
+        <div>
+          <h3>Need assistance?</h3>
+          <p>
+            For questions about a product or an order, get in touch with our
+            team.
+          </p>
+          <a href="mailto:swifttsales20@gmail.com">swifttsales20@gmail.com</a>
+          <p>Lagos, Nigeria</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> SwiftSales. All rights reserved.</span
+        ><span>Browse with confidence. Shop at your pace.</span>
+      </div>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/pages/cart.js"></script>
+  </body>
+</html>
