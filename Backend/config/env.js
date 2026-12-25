@@ -11,12 +11,6 @@ const schema = z
     CLIENT_URL: z.url().default("http:localhost:5500"),
     JWT_ACCESS_SECRET: z.string().min(32, "JWT_ACCESS_SECRET is required"),
     JWT_REFRESH_SECRET: z.string().min(32, "JWT_REFRESH_SECRET is required"),
-    EMAIL_USER: z
-      .string()
-      .trim()
-      .toLowerCase()
-      .pipe(z.email("EMAIL_USER must be a valid email")),
-    EMAIL_PASS: z.string().min(1, "EMAIL_PASS is required"),
     CLOUDINARY_CLOUD_NAME: z
       .string()
       .min(1, "CLOUDINARY_CLOUD_NAME is required"),
@@ -53,10 +47,6 @@ module.exports = {
     refreshToken: env.JWT_REFRESH_SECRET,
     accessExpires: "30m",
     refreshExpires: "1h",
-  },
-  email: {
-    emailUser: env.EMAIL_USER,
-    emailPass: env.EMAIL_PASS,
   },
   cloudinary: {
     cloudinaryName: env.CLOUDINARY_CLOUD_NAME,

@@ -1,12 +1,35 @@
 const crypto = require("crypto");
-const nodemailer = require("nodemailer");
+// const nodemailer = require("nodemailer");
 const config = require("../config/env");
 const { codeEmail } = require("./emailTemplates");
 
-const mailer = nodemailer.createTransport({
-  service: "gmail",
-  auth: { user: config.email.emailUser, pass: config.email.emailPass },
-});
+// const mailer = nodemailer.createTransport({
+//   service: "gmail",
+//   auth: { user: config.email.emailUser, pass: config.email.emailPass },
+// });
+
+const mailer = {
+  sendMail: async ({ to, subject, text, html }) => {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": process.env.BREVO_API_KEY,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        sender: { name: "Orbit", email: process.env.EMAIL_USER },
+        to: [{ email: to }],
+        subject,
+        textContent: text,
+        htmlContent: html,
+      }),
+    });
+
+    if (!res.ok) {
+      throw new Error(`Brevo error ${res.status}: ${await res.text()}`);
+    }
+  },
+};
 
 const CODE_TTL_MS = 10 * 60 * 1000;
 
