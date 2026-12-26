@@ -25,8 +25,12 @@ const mailer = {
       }),
     });
 
+    const data = await res.json();
+
+    console.log("Brevo response:", res.status, data);
+
     if (!res.ok) {
-      throw new Error(`Brevo error ${res.status}: ${await res.text()}`);
+      throw new Error(`Brevo error ${res.status}: ${JSON.stringify(data)}`);
     }
   },
 };
