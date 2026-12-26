@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 // const nodemailer = require("nodemailer");
-const config = require("../config/env");
+// const config = require("../config/env");
 const { codeEmail } = require("./emailTemplates");
 
 // const mailer = nodemailer.createTransport({
@@ -49,7 +49,7 @@ const sendVerificationCode = async (user) => {
   await user.save();
 
   await mailer.sendMail({
-    from: `"SwiftSales (No Reply)" <${config.email.emailUser}>`,
+    from: `"SwiftSales" <${process.env.EMAIL_USER}>`,
     to: user.email,
     subject: `Your activation code ${code}`,
     text: `Your activation code is ${code}. It expires in 10 minutes`,
